@@ -38,9 +38,11 @@ import {
     LayoutDashboard
 } from 'lucide-react';
 import PWAOnboarding from './components/PWAOnboarding';
+import ProgressTracker from './components/ProgressTracker';
+import LockedModule from './components/LockedModule';
 
 // Support Email
-const SUPPORT_EMAIL = "soporte@frecuenciadavinci.com";
+const SUPPORT_EMAIL = "soporte@ondadelaclaridad.com";
 
 // Helper for progress tracking
 const markAsComplete = (id) => {
@@ -56,9 +58,9 @@ const markAsComplete = (id) => {
 // --- HELPERS ---
 const Separator = () => (
     <div className="flex items-center justify-center py-10 opacity-30">
-        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#C9A84C] to-transparent"></div>
-        <div className="mx-4 text-[#C9A84C] text-lg select-none">✦</div>
-        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#C9A84C] to-transparent"></div>
+        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#06B6D4] to-transparent"></div>
+        <div className="mx-4 text-[#06B6D4] text-lg select-none">✦</div>
+        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#06B6D4] to-transparent"></div>
     </div>
 );
 
@@ -72,16 +74,16 @@ const SplashScreen = ({ onComplete }) => {
         <motion.div 
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] bg-[#0A0E1A] flex flex-col items-center justify-center p-6"
+            className="fixed inset-0 z-[9999] bg-[#0A192F] flex flex-col items-center justify-center p-6"
         >
             <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 1.5, ease: "easeOut" }}
+                transition={{ duration: 2, ease: "easeInOut" }}
                 className="relative"
             >
-                <div className="absolute inset-0 bg-[#C9A84C] blur-[60px] opacity-20 rounded-full animate-pulse"></div>
-                <AudioLines className="w-24 h-24 text-[#C9A84C] relative z-10" />
+                <div className="absolute inset-0 bg-cyan-400 blur-[80px] opacity-20 rounded-full animate-pulse"></div>
+                <Activity className="w-24 h-24 text-cyan-400 relative z-10" />
             </motion.div>
             
             <motion.div
@@ -90,10 +92,10 @@ const SplashScreen = ({ onComplete }) => {
                 transition={{ delay: 1, duration: 1 }}
                 className="mt-8 text-center"
             >
-                <h1 className="text-3xl font-serif tracking-widest text-[#C9A84C] uppercase mb-2">
-                    Frecuencia <span className="font-bold">Da Vinci</span>
+                <h1 className="text-4xl font-serif tracking-tight text-white mb-2">
+                    Onda de la <span className="text-cyan-400">Claridad</span>
                 </h1>
-                <p className="text-zinc-500 font-light tracking-[0.3em] uppercase text-xs">Protocolo Sonoro Premium</p>
+                <p className="text-cyan-500/60 font-medium tracking-[0.4em] uppercase text-xs">Protocolo Clínico Premium</p>
             </motion.div>
         </motion.div>
     );
@@ -222,8 +224,8 @@ function LoginScreen() {
     return (
         <div className="min-h-screen bg-[#0A0E1A] flex flex-col items-center justify-center p-4 relative overflow-hidden">
             {/* Ambient background glows */}
-            <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-[#C9A84C]/[0.05] blur-[120px] pointer-events-none"></div>
-            <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-[#C9A84C]/[0.03] blur-[100px] pointer-events-none"></div>
+            <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-[#06B6D4]/[0.05] blur-[120px] pointer-events-none"></div>
+            <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-[#06B6D4]/[0.03] blur-[100px] pointer-events-none"></div>
 
             <motion.div 
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -232,32 +234,33 @@ function LoginScreen() {
                 className="w-full max-w-md relative z-10"
             >
                 {/* Logo Header */}
-                <div className="flex flex-col items-center justify-center mb-10">
-                    <div className="relative mb-4">
-                        <div className="absolute inset-0 bg-[#C9A84C] blur-2xl opacity-20 rounded-full animate-pulse"></div>
-                        <AudioLines className="w-16 h-16 text-[#C9A84C] relative z-10 drop-shadow-[0_0_15px_rgba(201,168,76,0.3)]" />
+                <div className="flex flex-col items-center justify-center mb-10 text-center">
+                    <div className="relative mb-6">
+                        <div className="absolute inset-0 bg-cyan-400 blur-3xl opacity-20 rounded-full animate-pulse"></div>
+                        <Activity className="w-20 h-20 text-cyan-400 relative z-10" />
                     </div>
-                    <h1 className="text-4xl font-serif font-light tracking-wide text-zinc-100 uppercase">
-                        Frecuencia <span className="text-[#C9A84C] font-semibold">Da Vinci</span>
+                    <h1 className="text-5xl font-serif font-bold tracking-tight text-white">
+                        Onda de la <span className="text-cyan-400">Claridad</span>
                     </h1>
+                    <p className="mt-4 text-cyan-500/60 font-bold tracking-[0.2em] uppercase text-xs">Acceso Pacientes Premium</p>
                 </div>
 
                 {isWebView && (
                     <motion.div 
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="mb-8 bg-black/40 backdrop-blur-xl border border-[#C9A84C]/30 p-4 rounded-2xl"
+                        className="mb-8 bg-black/40 backdrop-blur-xl border border-[#06B6D4]/30 p-4 rounded-2xl"
                     >
                         <div className="flex items-start gap-3">
-                            <AlertCircle className="w-5 h-5 text-[#C9A84C] flex-shrink-0 mt-0.5" />
+                            <AlertCircle className="w-5 h-5 text-[#06B6D4] flex-shrink-0 mt-0.5" />
                             <div>
-                                <h3 className="text-[#C9A84C] font-semibold text-sm mb-1 uppercase tracking-wider">Abre en el navegador</h3>
+                                <h3 className="text-[#06B6D4] font-semibold text-sm mb-1 uppercase tracking-wider">Abre en el navegador</h3>
                                 <p className="text-zinc-400 text-xs leading-relaxed mb-3">
                                     Para instalar la aplicación y escuchar los audios sin interrupciones, por favor abre este enlace en Safari o Chrome.
                                 </p>
                                 <button 
                                     onClick={copyLink}
-                                    className="flex items-center gap-2 bg-[#C9A84C]/10 hover:bg-[#C9A84C]/20 text-[#C9A84C] px-3 py-1.5 rounded-lg text-xs font-medium transition-all"
+                                    className="flex items-center gap-2 bg-[#06B6D4]/10 hover:bg-[#06B6D4]/20 text-[#06B6D4] px-3 py-1.5 rounded-lg text-xs font-medium transition-all"
                                 >
                                     {showCopySuccess ? (
                                         <><CheckCircle2 className="w-3.5 h-3.5" /> Link copiado</>
@@ -287,7 +290,7 @@ function LoginScreen() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="tu@correo.com"
                                 required
-                                className="w-full bg-[#0A0E1A] text-white border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#C9A84C] focus:ring-1 focus:ring-[#C9A84C] transition-all"
+                                className="w-full bg-[#0A0E1A] text-white border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#06B6D4] focus:ring-1 focus:ring-[#06B6D4] transition-all"
                                 disabled={loading}
                             />
                         </div>
@@ -301,15 +304,15 @@ function LoginScreen() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full bg-[#C9A84C] hover:bg-[#b49339] text-black font-bold py-3.5 px-4 rounded-xl transition-all flex items-center justify-center disabled:opacity-50"
+                            className="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-extrabold text-lg py-5 px-4 rounded-2xl transition-all flex items-center justify-center disabled:opacity-50 shadow-[0_10px_30px_rgba(6,182,212,0.3)]"
                         >
                             {loading ? (
-                                <svg className="animate-spin h-5 w-5 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <svg className="animate-spin h-6 w-6 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             ) : (
-                                'INGRESAR'
+                                'ACCEDER AHORA'
                             )}
                         </button>
                     </form>
@@ -323,9 +326,9 @@ const BottomNav = ({ onMenuClick }) => {
     const location = useLocation();
     
     const navItems = [
-        { path: '/', icon: Home, label: 'Inicio' },
-        { path: '/protocolo-principal', icon: Music, label: 'Protocolo' },
-        { path: '/botin-digital', icon: Gift, label: 'Bonos' },
+        { path: '/', icon: LayoutDashboard, label: 'Inicio' },
+        { path: '/materiales', icon: Compass, label: 'Materiales' },
+        { path: '/protocolo-principal', icon: Activity, label: 'Onda' },
         { path: '/cuenta', icon: User, label: 'Perfil' },
     ];
 
@@ -339,16 +342,16 @@ const BottomNav = ({ onMenuClick }) => {
                         to={item.path === '/' ? '/dashboard' : item.path}
                         className="relative flex flex-col items-center justify-center gap-1.5"
                     >
-                        <div className={`transition-all duration-300 ${isActive ? 'text-[#C9A84C] -translate-y-1' : 'text-zinc-500'}`}>
+                        <div className={`transition-all duration-300 ${isActive ? 'text-cyan-400 -translate-y-1' : 'text-zinc-500'}`}>
                             <item.icon className="w-6 h-6" />
                         </div>
-                        <span className={`text-[10px] font-medium tracking-wider uppercase transition-all duration-300 ${isActive ? 'text-[#C9A84C] opacity-100' : 'text-zinc-500 opacity-70'}`}>
+                        <span className={`text-[10px] font-medium tracking-wider uppercase transition-all duration-300 ${isActive ? 'text-cyan-400 opacity-100' : 'text-zinc-500 opacity-70'}`}>
                             {item.label}
                         </span>
                         {isActive && (
                             <motion.div 
                                 layoutId="bottomNavDot"
-                                className="absolute -bottom-1 w-1 h-1 bg-[#C9A84C] rounded-full shadow-[0_0_8px_#C9A84C]"
+                                className="absolute -bottom-1 w-1 h-1 bg-cyan-400 rounded-full shadow-[0_0_8px_#06B6D4]"
                             />
                         )}
                     </Link>
@@ -369,19 +372,19 @@ const BottomNav = ({ onMenuClick }) => {
 const ModuleCard = ({ to, icon: Icon, title, desc, highlight = false }) => (
     <Link 
         to={to} 
-        className={`${highlight ? 'bg-[#121214]/80 border-[#C9A84C]/30' : 'bg-[#121214]/40 border-white/5'} border p-6 rounded-3xl hover:border-[#C9A84C]/50 transition-all group relative overflow-hidden flex flex-col gap-4`}
+        className={`${highlight ? 'bg-[#122438]/80 border-cyan-500/30' : 'bg-[#121214]/40 border-white/5'} border p-6 rounded-3xl hover:border-cyan-500/50 transition-all group relative overflow-hidden flex flex-col gap-4`}
     >
         {highlight && (
-            <div className="absolute top-0 right-0 w-24 h-24 bg-[#C9A84C]/5 blur-2xl rounded-full -mr-12 -mt-12 group-hover:bg-[#C9A84C]/10 transition-all"></div>
+            <div className="absolute top-0 right-0 w-24 h-24 bg-cyan-500/5 blur-2xl rounded-full -mr-12 -mt-12 group-hover:bg-cyan-500/10 transition-all"></div>
         )}
-        <div className={`w-10 h-10 rounded-2xl ${highlight ? 'bg-[#C9A84C]/20 text-[#C9A84C]' : 'bg-white/5 text-zinc-400 group-hover:text-[#C9A84C]'} flex items-center justify-center transition-colors`}>
+        <div className={`w-10 h-10 rounded-2xl ${highlight ? 'bg-cyan-500/20 text-cyan-400' : 'bg-white/5 text-zinc-400 group-hover:text-cyan-400'} flex items-center justify-center transition-colors`}>
             <Icon className="w-5 h-5" />
         </div>
         <div>
             <h4 className="text-lg font-bold text-white mb-1">{title}</h4>
             <p className="text-zinc-500 text-xs leading-relaxed">{desc}</p>
         </div>
-        <div className={`flex items-center gap-2 ${highlight ? 'text-[#C9A84C]' : 'text-zinc-600 group-hover:text-[#C9A84C]'} text-[10px] font-bold uppercase tracking-widest mt-auto transition-colors`}>
+        <div className={`flex items-center gap-2 ${highlight ? 'text-cyan-400' : 'text-zinc-600 group-hover:text-cyan-400'} text-[10px] font-bold uppercase tracking-widest mt-auto transition-colors`}>
             Acceder <ArrowLeft className="w-3 h-3 rotate-180" />
         </div>
     </Link>
@@ -396,13 +399,13 @@ function HomeScreen() {
     const [dayCount, setDayCount] = useState(0);
 
     const quotes = [
-        "El silencio no es ausencia de sonido, es presencia de paz interior.",
-        "Tu cerebro se regenera cada noche. Dale las ferramentas correctas.",
-        "La neuroplasticidad es tu superpoder: tu cerebro puede cambiar a cualquier edad.",
-        "Cada frecuencia es un paso hacia tu recuperación total.",
-        "La calma mental comienza con el cuidado de tu sistema nervioso.",
-        "Hoy es un gran día para silenciar el ruido y escuchar tu paz.",
-        "Tu compromiso diario es la clave de tu transformación."
+        "Tu agilidad mental no tiene límites cuando las neuronas están sincronizadas.",
+        "El cerebro es el único músculo que se expande con el uso correcto.",
+        "La neuroplasticidad es tu superpoder: tu mente puede rejuvenecer 20 años.",
+        "Cada frecuencia Gamma es un impulso de velocidad para tus pensamientos.",
+        "La claridad mental comienza con la sincronización de tu sistema nervioso.",
+        "Hoy es un gran día para despertar tu enfoque y liberar tu potencial.",
+        "Tu compromiso diario es el combustible de tu nueva agilidad cerebral."
     ];
 
     useEffect(() => {
@@ -446,79 +449,31 @@ function HomeScreen() {
     const name = user?.email.split('@')[0];
 
     const stats = [
-        { label: 'Día de Jornada', value: dayCount, icon: Flame, color: 'text-orange-400' },
-        { label: 'Protocolos Activos', value: '12', icon: Activity, color: 'text-[#C9A84C]' },
-        { label: 'Progresso Total', value: `${progress}%`, icon: CheckCircle2, color: 'text-green-400' },
+        { label: 'Tratamiento', value: `${dayCount}/21 Días`, icon: Flame, color: 'text-orange-400' },
+        { label: 'Estatus', value: 'Activo', icon: Activity, color: 'text-cyan-400' },
+        { label: 'Frecuencia', value: 'Gamma 40Hz', icon: AudioLines, color: 'text-purple-400' }
     ];
 
     return (
         <motion.div 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="space-y-10 pb-20"
-        >
-            {/* Completion Banner */}
-            {progress === 100 && (
-                <motion.div 
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="bg-gradient-to-r from-green-500/20 to-transparent border border-green-500/30 p-8 rounded-[2rem] relative overflow-hidden group"
-                >
-                    <div className="absolute top-0 right-0 p-6 opacity-10">
-                        <Gift className="w-20 h-20 text-green-400" />
-                    </div>
-                    <div className="relative z-10">
-                        <h3 className="text-2xl font-serif text-white mb-2">¡Felicidades, {name}! 🏆</h3>
-                        <p className="text-zinc-400 max-w-md">Has completado el Protocolo Da Vinci al 100%. Tu sistema auditivo está ahora en su nivel máximo de regeneración.</p>
-                    </div>
-                </motion.div>
-            )}
-
-            {/* PWA Install Banner */}
-            {!isStandalone && (
-                <PwaContext.Consumer>
-                    {({ deferredPrompt, triggerInstall }) => (
-                        <motion.div 
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className="bg-gradient-to-r from-[#C9A84C]/20 to-transparent border border-[#C9A84C]/20 p-4 rounded-2xl flex items-center justify-between gap-4"
-                        >
-                            <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-full bg-[#C9A84C] flex items-center justify-center text-black">
-                                    <Download className="w-5 h-5" />
-                                </div>
-                                <div>
-                                    <h4 className="text-white text-sm font-bold uppercase tracking-wider">Instala la aplicación</h4>
-                                    <p className="text-zinc-400 text-xs">Acceso rápido y mejor calidad de audio.</p>
-                                </div>
-                            </div>
-                            <button 
-                                onClick={deferredPrompt ? triggerInstall : () => window.dispatchEvent(new CustomEvent('showPwaManual'))}
-                                className="bg-[#C9A84C] text-black text-[10px] font-bold px-4 py-2 rounded-lg uppercase tracking-widest hover:bg-white transition-colors"
-                            >
-                                Instalar
-                            </button>
-                        </motion.div>
-                    )}
-                </PwaContext.Consumer>
-            )}
-
-            {/* Header Greeting */}
+            className="space-y-12 pb-24"
+        >            {/* Header Greeting */}
             <header className="space-y-2">
-                <div className="flex items-center gap-2 text-[#C9A84C] text-[10px] font-bold uppercase tracking-[0.2em]">
-                    <span className="w-8 h-[1px] bg-[#C9A84C]"></span>
-                    Bienvenido a tu Espacio
+                <div className="flex items-center gap-2 text-cyan-400 text-[10px] font-bold uppercase tracking-[0.2em]">
+                    <span className="w-8 h-[1px] bg-cyan-500"></span>
+                    Bienvenido a tu Despertar Mental
                 </div>
                 <h1 className="text-4xl md:text-5xl font-serif text-white py-1">
-                    {greeting}, <span className="text-[#C9A84C] italic">{name}</span> ✦
+                    {greeting}, <span className="text-cyan-400 italic">{name}</span> ✦
                 </h1>
-                <p className="text-zinc-400 text-lg font-light">Tu jornada hacia el silencio continúá.</p>
+                <p className="text-zinc-400 text-lg font-light">Tu jornada hacia la mente infinita continúa.</p>
             </header>
-
             {/* Daily Quote Card */}
-            <div className="bg-gradient-to-br from-[#121214] to-[#0A0E1A] border border-white/5 rounded-3xl p-8 relative overflow-hidden group">
+            <div className="bg-gradient-to-br from-[#122438] to-[#0A0E1A] border border-white/5 rounded-3xl p-8 relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                    <Lightbulb className="w-24 h-24 text-[#C9A84C]" />
+                    <Lightbulb className="w-24 h-24 text-cyan-400" />
                 </div>
                 <div className="relative z-10">
                     <div className="flex items-center gap-2 text-zinc-500 text-[10px] font-bold uppercase tracking-widest mb-4">
@@ -544,58 +499,69 @@ function HomeScreen() {
                     </div>
                 ))}
             </div>
+            
+            <div className="w-full flex justify-center pt-8">
+                <Link to="/materiales" className="bg-cyan-500 hover:bg-cyan-400 text-black font-black px-12 py-5 rounded-2xl tracking-widest uppercase transition-all shadow-2xl active:scale-95">
+                    Ir a mis materiales
+                </Link>
+            </div>
+        </motion.div>
+    );
+}
 
-            <Separator />
-
-            {/* Quick Actions / Featured */}
-            <section className="space-y-6">
-                <div className="flex items-center justify-between">
-                    <h3 className="text-2xl font-serif text-white">Todos los Módulos</h3>
+function MaterialesScreen() {
+    return (
+        <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="space-y-12 pb-24"
+        >
+            <header className="space-y-4">
+                <div className="text-cyan-400 text-xs font-extrabold uppercase tracking-[0.3em] flex items-center gap-3">
+                    <span className="w-12 h-[2px] bg-cyan-500"></span>
+                    Biblioteca Digital
                 </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <h2 className="text-4xl md:text-5xl font-serif text-white italic">Mis Materiales</h2>
+                <p className="text-zinc-400 text-lg">Accede a tus guías, bonos y protocolos avanzados desde aquí.</p>
+            </header>
+
+            <section className="space-y-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <ModuleCard 
                         to="/protocolo-principal" 
-                        icon={Music} 
-                        title="Sesión Principal" 
-                        desc="Frecuencia Da Vinci (7 min)" 
+                        icon={Activity} 
+                        title="La Onda de Claridad" 
+                        desc="Sesión Principal de 12 minutos (Escucha Diaria)" 
                         highlight 
                     />
-                    <ModuleCard 
-                        to="/reset-nervio" 
-                        icon={Activity} 
-                        title="Reset Nervio" 
-                        desc="Calibración auditiva básica" 
-                    />
-                    <ModuleCard 
-                        to="/reconstruccion-cognitiva" 
-                        icon={Lightbulb} 
-                        title="Reconstrucción" 
-                        desc="Protocolo neuro-regenerativo" 
-                    />
+
                     <ModuleCard 
                         to="/bonus-1" 
                         icon={Brain} 
-                        title="Niebla Mental" 
-                        desc="Claridad inmediata" 
+                        title="Guardián de Memoria" 
+                        desc="Técnica de 1 minuto para lucidez" 
                     />
                     <ModuleCard 
                         to="/bonus-2" 
                         icon={Salad} 
-                        title="Guía Alimentos" 
-                        desc="Nutrición auditiva" 
+                        title="Guía de Supermercado" 
+                        desc="Nutrientes críticos para tu cerebro" 
                     />
                     <ModuleCard 
                         to="/bonus-3" 
-                        icon={LifeBuoy} 
-                        title="Emergencia" 
-                        desc="Protocolo de alivio rápido" 
+                        icon={Flame} 
+                        title="Botón de Energía" 
+                        desc="Activa tu vitalidad matutina" 
                     />
-                    <ModuleCard 
-                        to="/bonus-4" 
-                        icon={Gift} 
-                        title="Bonus Premium" 
-                        desc="Material exclusivo adicional" 
+                    <LockedModule 
+                        title="Protocolo Nutricional" 
+                        desc="Suplementación avanzada para elevar la memoria y agilidad mental" 
+                        checkoutUrl="#"
+                    />
+                    <LockedModule 
+                        title="Sueño Profundo 2.0" 
+                        desc="Frecuencias Delta para regeneración nocturna" 
+                        checkoutUrl="#"
                     />
                 </div>
             </section>
@@ -611,13 +577,11 @@ function DashboardLayout({ children }) {
 
     const navItems = [
         { path: '/dashboard', icon: LayoutDashboard, label: 'Inicio' },
-        { path: '/protocolo-principal', icon: Music, label: 'Protocolo Principal' },
-        { path: '/reset-nervio', icon: Activity, label: 'Reset del Nervio Auditivo' },
-        { path: '/reconstruccion-cognitiva', icon: Lightbulb, label: 'Reconstrucción Cognitiva' },
-        { path: '/bonus-1', icon: Brain, label: 'Eliminador de Niebla Mental' },
-        { path: '/bonus-2', icon: Salad, label: 'Guía de Alimentos' },
-        { path: '/bonus-3', icon: LifeBuoy, label: 'Protocolo de Emergencia' },
-        { path: '/bonus-4', icon: Gift, label: 'Bonus Extras' },
+
+        { path: '/protocolo-principal', icon: Activity, label: 'La Onda de Claridad' },
+        { path: '/bonus-1', icon: Brain, label: 'Guardián Memoria' },
+        { path: '/bonus-2', icon: Salad, label: 'Guía Super' },
+        { path: '/bonus-3', icon: Flame, label: 'Botón Energía' },
         { path: '/cuenta', icon: User, label: 'Mi Cuenta' },
     ];
 
@@ -634,10 +598,10 @@ function DashboardLayout({ children }) {
                 <div className="h-full flex flex-col">
 
                     {/* Sidebar Logo */}
-                    <div className="flex items-center justify-center py-10 border-b border-white/5">
-                        <AudioLines className="w-8 h-8 text-[#C9A84C] mr-3" />
-                        <span className="font-serif tracking-widest text-white uppercase text-sm">
-                            Frecuencia <span className="font-bold text-[#C9A84C]">Da Vinci</span>
+                    <div className="flex items-center justify-center py-10 border-b border-white/5 px-4 text-center">
+                        <Activity className="w-10 h-10 text-cyan-400 mr-3 shrink-0" />
+                        <span className="font-serif tracking-tight text-white uppercase text-sm leading-tight">
+                            Onda de la <span className="font-bold text-cyan-400">Claridad</span>
                         </span>
                     </div>
 
@@ -650,11 +614,11 @@ function DashboardLayout({ children }) {
                                     key={item.path}
                                     to={item.path}
                                     className={`relative flex items-center px-5 py-4 text-sm font-medium rounded-2xl transition-all duration-300 group ${isActive
-                                        ? 'text-[#C9A84C] bg-[#C9A84C]/10 shadow-[inset_1px_0_0_0_#C9A84C]'
+                                        ? 'text-[#06B6D4] bg-[#06B6D4]/10 shadow-[inset_1px_0_0_0_#06B6D4]'
                                         : 'text-zinc-500 hover:text-white hover:bg-white/5'
                                         }`}
                                 >
-                                    <item.icon className={`w-5 h-5 mr-4 flex-shrink-0 transition-transform duration-300 ${isActive ? 'scale-110 text-[#C9A84C]' : 'group-hover:scale-110 text-zinc-600'}`} />
+                                    <item.icon className={`w-5 h-5 mr-4 flex-shrink-0 transition-transform duration-300 ${isActive ? 'scale-110 text-[#06B6D4]' : 'group-hover:scale-110 text-zinc-600'}`} />
                                     {item.label}
                                 </Link>
                             );
@@ -702,6 +666,7 @@ function CustomAudioPlayer({ src, title, customDuration }) {
     const [progress, setProgress] = useState(0);
     const [currentTime, setCurrentTime] = useState('0:00');
     const [duration, setDuration] = useState('0:00');
+    const [phase, setPhase] = useState('Iniciando sesión...');
 
     const formatTime = (timeInSeconds) => {
         if (isNaN(timeInSeconds)) return '0:00';
@@ -720,7 +685,7 @@ function CustomAudioPlayer({ src, title, customDuration }) {
                 playPromise.then(() => {
                     setIsPlaying(true);
                 }).catch(error => {
-                    console.error("Playback failed (possibly blocked):", error);
+                    console.error("Playback failed:", error);
                     setIsPlaying(false);
                 });
             } else {
@@ -733,8 +698,14 @@ function CustomAudioPlayer({ src, title, customDuration }) {
         if (audioRef.current) {
             const current = audioRef.current.currentTime;
             const total = audioRef.current.duration;
-            setProgress((current / total) * 100 || 0);
+            const currentProgress = (current / total) * 100 || 0;
+            setProgress(currentProgress);
             setCurrentTime(formatTime(current));
+
+            // Logic for "Phases" – makes it feel more medical/scientific
+            if (currentProgress < 30) setPhase('Fase 1: Calibración Neural');
+            else if (currentProgress < 70) setPhase('Fase 2: Estimulação de Ondas Gamma');
+            else setPhase('Fase 3: Consolidación de Claridad');
         }
     };
 
@@ -755,97 +726,233 @@ function CustomAudioPlayer({ src, title, customDuration }) {
         if (!completed.includes(id)) {
             completed.push(id);
             localStorage.setItem('completed_modules', JSON.stringify(completed));
-            // Trigger storage event for HomeScreen to update
+            
+            if (id === 'protocolo-principal' || id === 'onda-de-claridad') {
+                const days = JSON.parse(localStorage.getItem('days_listened') || '[]');
+                const today = new Date().toDateString();
+                const lastDay = localStorage.getItem('last_day_listened');
+                
+                if (lastDay !== today) {
+                    days.push(days.length + 1);
+                    localStorage.setItem('days_listened', JSON.stringify(days));
+                    localStorage.setItem('last_day_listened', today);
+                }
+            }
             window.dispatchEvent(new Event('storage'));
         }
     };
 
     return (
-        <div className="bg-[#121214]/60 backdrop-blur-2xl border border-white/5 rounded-[2rem] p-8 sm:p-12 mb-12 text-center shadow-[0_25px_50px_rgba(0,0,0,0.5)] relative overflow-hidden group transition-all duration-500 hover:border-[#C9A84C]/30">
-            {/* Top gold accent line */}
-            <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#C9A84C] to-transparent opacity-80"></div>
-
-            {/* Ambient background glow when playing */}
-            <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-[#C9A84C]/5 rounded-full blur-3xl transition-opacity duration-1000 pointer-events-none ${isPlaying ? 'opacity-100' : 'opacity-0'}`}></div>
-
-            <div className="relative z-10 flex flex-col items-center">
-
-                {/* Visualizer Icon / Title */}
-                <div className="mb-10 relative">
-                    <div className={`absolute inset-0 bg-[#C9A84C] blur-[50px] rounded-full transition-opacity duration-1000 ${isPlaying ? 'opacity-40' : 'opacity-0'}`}></div>
-                    <AudioLines className={`w-16 h-16 mx-auto mb-6 relative z-10 transition-all duration-700 ${isPlaying ? 'text-[#C9A84C] scale-110 animate-pulse drop-shadow-[0_0_20px_rgba(201,168,76,0.6)]' : 'text-zinc-700'}`} />
-                    <h3 className="text-2xl font-serif font-medium tracking-wide bg-gradient-to-br from-zinc-100 to-zinc-400 bg-clip-text text-transparent relative z-10">{title}</h3>
+        <div className="min-h-[80vh] flex flex-col animate-in fade-in duration-1000 pb-20">
+            {/* Immersive Neural Background */}
+            <div className="flex-1 relative flex flex-col items-center justify-center pt-8 pb-12">
+                <div className="absolute inset-0 z-0 pointer-events-none">
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-cyan-500/5 rounded-full blur-[150px]"></div>
+                    {isPlaying && (
+                        <motion.div 
+                            animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
+                            transition={{ duration: 4, repeat: Infinity }}
+                            className="absolute inset-0 bg-gradient-radial from-cyan-500/10 to-transparent"
+                        />
+                    )}
                 </div>
 
-                {/* Progress Bar Area */}
-                <div className="w-full max-w-md mx-auto mb-10">
-                    <div className="flex justify-between text-[10px] font-bold tracking-widest text-zinc-500 mb-3 px-1 uppercase">
+                {/* Main Visual Unit */}
+                <div className="relative z-10 w-full max-w-sm px-6">
+                    <div className={`aspect-square rounded-full border-2 transition-all duration-1000 flex items-center justify-center relative ${isPlaying ? 'border-cyan-400/40' : 'border-white/5'}`}>
+                        {/* Rotating Rings */}
+                        {isPlaying && (
+                            <>
+                                <motion.div animate={{ rotate: 360 }} transition={{ duration: 10, repeat: Infinity, ease: "linear" }} className="absolute inset-0 border-t border-cyan-500/20 rounded-full"></motion.div>
+                                <motion.div animate={{ rotate: -360 }} transition={{ duration: 15, repeat: Infinity, ease: "linear" }} className="absolute inset-4 border-b border-cyan-500/10 rounded-full"></motion.div>
+                            </>
+                        )}
+                        
+                        <div className="flex flex-col items-center">
+                            <motion.div 
+                                animate={isPlaying ? { scale: [1, 1.05, 1], rotate: [0, 2, -2, 0] } : {}}
+                                transition={{ duration: 2, repeat: Infinity }}
+                                className="mb-6"
+                            >
+                                <Activity className={`w-32 h-32 ${isPlaying ? 'text-cyan-400 drop-shadow-[0_0_40px_rgba(6,182,212,0.6)]' : 'text-zinc-700'}`} strokeWidth={1.5} />
+                            </motion.div>
+                            <h2 className="text-3xl font-serif font-bold text-white text-center px-4 leading-tight">{title}</h2>
+                            <p className="mt-4 text-cyan-400 font-bold tracking-[0.2em] uppercase text-[10px] animate-pulse">
+                                {isPlaying ? phase : 'Presiona play para iniciar'}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Modern Waveform Slider */}
+                <div className="w-full max-w-sm px-10 mt-16 z-10">
+                    <div className="flex justify-between text-[11px] font-black text-zinc-500 mb-4 px-1 uppercase tracking-widest">
                         <span>{currentTime}</span>
                         <span>{duration}</span>
                     </div>
+                    
+                    <div className="relative group">
+                        {/* Decorative Waveform Mock */}
+                        <div className="flex items-center gap-0.5 justify-between h-4 mb-4 opacity-20 group-hover:opacity-40 transition-opacity">
+                            {Array.from({ length: 40 }).map((_, i) => (
+                                <motion.div 
+                                    key={i}
+                                    animate={isPlaying ? { height: [4, Math.random() * 16 + 4, 4] } : { height: 4 }}
+                                    transition={{ duration: 1, repeat: Infinity, delay: i * 0.05 }}
+                                    className={`w-1 rounded-full ${i/40 < progress/100 ? 'bg-cyan-500' : 'bg-white'}`}
+                                />
+                            ))}
+                        </div>
 
-                    <div className="relative h-2 w-full bg-[#0A0E1A] rounded-full overflow-hidden cursor-pointer group/slider">
-                        <div
-                            className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#C9A84C] to-[#b49339] rounded-full"
-                            style={{ width: `${progress}%` }}
-                        ></div>
+                        <div className="relative h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                            <div 
+                                className="absolute h-full bg-cyan-400 border-r-2 border-white shadow-[0_0_15px_rgba(6,182,212,0.8)]"
+                                style={{ width: `${progress}%` }}
+                            />
+                        </div>
                         <input
                             type="range"
                             min="0"
                             max="100"
+                            step="0.1"
                             value={progress}
                             onChange={handleProgressChange}
-                            className="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
+                            className="absolute -top-4 left-0 w-full h-10 opacity-0 cursor-pointer z-20"
                         />
                     </div>
                 </div>
 
-                {/* Big Play Button */}
-                <button
-                    onClick={togglePlay}
-                    className="relative flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-b from-[#C9A84C] to-[#b49339] text-black shadow-[0_10px_30px_rgba(201,168,76,0.3)] hover:shadow-[0_15px_40px_rgba(201,168,76,0.5)] hover:scale-105 transition-all duration-300 active:scale-95"
-                >
-                    {isPlaying ? (
-                        <Pause className="w-8 h-8 fill-black" />
-                    ) : (
-                        <Play className="w-8 h-8 fill-black ml-1" />
-                    )}
-                </button>
-                <div className="mt-6 text-[10px] tracking-[0.3em] text-[#C9A84C]/60 uppercase font-black">
-                    {isPlaying ? 'Reproduciendo Protocolo' : 'Pulsa para iniciar sesión'}
-                </div>
+                {/* Controls Area */}
+                <div className="flex items-center justify-center gap-14 mt-16 z-10">
+                    <button className="text-zinc-500 hover:text-white transition-colors active:scale-90">
+                        <ArrowLeft className="w-8 h-8" />
+                    </button>
+                    
+                    <button 
+                        onClick={togglePlay}
+                        className="w-28 h-28 rounded-full bg-white flex items-center justify-center shadow-[0_15px_40px_rgba(255,255,255,0.15)] active:scale-95 hover:scale-105 transition-all group overflow-hidden relative"
+                    >
+                        <div className="absolute inset-0 bg-cyan-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                        {isPlaying ? (
+                            <Pause className="w-12 h-12 text-black relative z-10 fill-current" />
+                        ) : (
+                            <Play className="w-12 h-12 text-black relative z-10 fill-current translate-x-1" />
+                        )}
+                    </button>
 
+                    <button className="text-zinc-500 hover:text-white transition-colors active:scale-90">
+                        <ExternalLink className="w-8 h-8" />
+                    </button>
+                </div>
+            </div>
+
+            {/* Medical Context & Tips Card */}
+            <div className="px-6 mt-10">
+                <div className="bg-[#122438]/40 border border-white/5 rounded-[2.5rem] p-10 space-y-8 backdrop-blur-md">
+                    <div className="flex items-center gap-6 pb-6 border-b border-white/5">
+                        <div className="bg-cyan-500/10 p-4 rounded-2xl">
+                            <Brain className="w-8 h-8 text-cyan-400" />
+                        </div>
+                        <div>
+                            <h4 className="text-white font-bold text-xl">¿Qué está pasando ahora?</h4>
+                            <p className="text-zinc-400 text-sm">Tu cerebro está sincronizando sus ondas con la frecuencia estimulante.</p>
+                        </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="flex items-start gap-4">
+                            <CheckCircle2 className="w-6 h-6 text-cyan-500 shrink-0 mt-1" />
+                            <div>
+                                <h5 className="text-white font-bold text-base mb-1">Manten el volumen medio</h5>
+                                <p className="text-zinc-500 text-sm">No es necesario que esté alto para ser efectivo.</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-4">
+                            <CheckCircle2 className="w-6 h-6 text-cyan-500 shrink-0 mt-1" />
+                            <div>
+                                <h5 className="text-white font-bold text-base mb-1">Evita distracciones</h5>
+                                <p className="text-zinc-500 text-sm">Cierra los ojos para que tu cerebro se enfoque en el audio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <audio
                 ref={audioRef}
-                src={src}
+                src="/onda_claridad.mp3"
                 onTimeUpdate={handleTimeUpdate}
                 onLoadedMetadata={handleLoadedMetadata}
-                onEnded={() => { 
-                    setIsPlaying(false); 
-                    setProgress(0); 
-                    setCurrentTime('0:00'); 
-                    markAsComplete(title.toLowerCase().replace(/\s+/g, '-'));
-                }}
+                onEnded={() => markAsComplete('protocolo-principal')}
             />
         </div>
     );
 }
 
+
+function VideoBienvenida() {
+    return (
+        <div className="space-y-10 animate-in fade-in duration-700">
+            <header className="space-y-4">
+                <div className="text-cyan-400 text-xs font-extrabold uppercase tracking-[0.3em] flex items-center gap-3">
+                    <span className="w-12 h-[2px] bg-cyan-500"></span>
+                    Instrucciones Médicas
+                </div>
+                <h2 className="text-4xl md:text-5xl font-serif text-white italic">Protocolo de Inicio</h2>
+            </header>
+
+            <div className="aspect-video bg-black rounded-[3rem] border border-white/5 overflow-hidden shadow-2xl relative group">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1000" className="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-1000" alt="Video cover" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-28 h-28 rounded-full bg-cyan-500 text-black flex items-center justify-center hover:scale-110 transition-transform cursor-pointer shadow-3xl">
+                        <Play className="w-12 h-12 fill-current translate-x-1" />
+                    </div>
+                </div>
+                <div className="absolute bottom-0 inset-x-0 p-10 bg-gradient-to-t from-black/90 to-transparent">
+                    <h4 className="text-white text-2xl font-bold">Cómo maximizar los resultados de tu terapia sonora</h4>
+                </div>
+            </div>
+
+            <div className="bg-[#122438]/60 border border-white/5 p-10 rounded-[3rem] space-y-6">
+                <h4 className="text-white font-bold text-2xl mb-6">Recomendaciones del Especialista:</h4>
+                <ul className="space-y-6">
+                    {[
+                        "Usa audífonos de buena calidad (evita bocina del celular).",
+                        "Escucha en un lugar tranquilo y sin ruido exterior.",
+                        "El mejor momento es 20 minutos antes de dormir.",
+                        "No interrumpas los 12 minutos de la sesión."
+                    ].map((step, i) => (
+                        <li key={i} className="flex items-start gap-6 text-zinc-300 text-lg">
+                            <div className="w-8 h-8 rounded-full bg-cyan-500 text-black flex items-center justify-center shrink-0 font-black text-sm mt-1">
+                                {i+1}
+                            </div>
+                            <span>{step}</span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            
+            <button className="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-black py-6 rounded-3xl text-2xl shadow-2xl transition-all active:scale-95 uppercase tracking-widest">
+                LISTO, EMPEZAR TRATAMIENTO
+            </button>
+        </div>
+    );
+}
+
+
 function ProtocoloPrincipal() {
     return (
         <div className="animate-in fade-in duration-500">
             <div className="flex items-center mb-2">
-                <Lock className="w-4 h-4 text-[#C9A84C] mr-2" />
-                <span className="text-xs uppercase tracking-widest font-semibold text-[#C9A84C]">
+                <Lock className="w-4 h-4 text-[#06B6D4] mr-2" />
+                <span className="text-xs uppercase tracking-widest font-semibold text-[#06B6D4]">
                     Acceso exclusivo — No compartir
                 </span>
             </div>
 
             <h1 className="text-4xl md:text-5xl font-serif font-bold text-white mb-4 tracking-tight py-1">
-                La Frecuencia Da Vinci
-                <span className="block text-2xl font-light text-[#C9A84C] mt-2 italic">— Protocolo Completo ✦</span>
+                La Onda de la Claridad
+                <span className="block text-2xl font-light text-[#06B6D4] mt-2 italic">— Protocolo Completo ✦</span>
             </h1>
 
             <p className="text-lg text-zinc-300 mb-10 max-w-2xl leading-relaxed">
@@ -867,7 +974,7 @@ function ProtocoloPrincipal() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="flex items-start">
-                        <div className="bg-[#C9A84C]/10 text-[#C9A84C] font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1 border border-[#C9A84C]/30">
+                        <div className="bg-[#06B6D4]/10 text-[#06B6D4] font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1 border border-[#06B6D4]/30">
                             1
                         </div>
                         <div>
@@ -877,7 +984,7 @@ function ProtocoloPrincipal() {
                     </div>
 
                     <div className="flex items-start">
-                        <div className="bg-[#C9A84C]/10 text-[#C9A84C] font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1 border border-[#C9A84C]/30">
+                        <div className="bg-[#06B6D4]/10 text-[#06B6D4] font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1 border border-[#06B6D4]/30">
                             2
                         </div>
                         <div>
@@ -887,7 +994,7 @@ function ProtocoloPrincipal() {
                     </div>
 
                     <div className="flex items-start">
-                        <div className="bg-[#C9A84C]/10 text-[#C9A84C] font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1 border border-[#C9A84C]/30">
+                        <div className="bg-[#06B6D4]/10 text-[#06B6D4] font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1 border border-[#06B6D4]/30">
                             3
                         </div>
                         <div>
@@ -897,7 +1004,7 @@ function ProtocoloPrincipal() {
                     </div>
 
                     <div className="flex items-start">
-                        <div className="bg-[#C9A84C]/10 text-[#C9A84C] font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1 border border-[#C9A84C]/30">
+                        <div className="bg-[#06B6D4]/10 text-[#06B6D4] font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1 border border-[#06B6D4]/30">
                             4
                         </div>
                         <div>
@@ -913,32 +1020,60 @@ function ProtocoloPrincipal() {
 
 function Bonus1Screen() {
     return (
-        <div className="animate-in fade-in duration-500">
-            <h1 className="text-3xl font-bold text-white mb-2">Eliminador de Niebla Mental</h1>
-            <p className="text-xl text-[#C9A84C] mb-8 font-light">Protocolo de mañana — 3 minutos</p>
-
-            <CustomAudioPlayer
-                src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
-                title="Eliminador de Niebla Mental (Audio)"
-            />
-
-            <div className="bg-[#121214]/80 backdrop-blur-xl border border-white/10 shadow-2xl rounded-3xl p-6 sm:p-10 hover:border-white/20 transition-all duration-500">
-                <h3 className="font-medium text-white mb-6 text-lg">Secuencia de activación matutina:</h3>
-                <ul className="space-y-4">
-                    <li className="flex items-center text-zinc-300">
-                        <CheckCircle2 className="w-5 h-5 text-[#C9A84C] mr-3 flex-shrink-0" />
-                        Al despertar, siéntate al borde del lado de tu cama.
-                    </li>
-                    <li className="flex items-center text-zinc-300">
-                        <CheckCircle2 className="w-5 h-5 text-[#C9A84C] mr-3 flex-shrink-0" />
-                        Colócate los audífonos (auriculares) y ajusta un volumen medio.
-                    </li>
-                    <li className="flex items-center text-zinc-300">
-                        <CheckCircle2 className="w-5 h-5 text-[#C9A84C] mr-3 flex-shrink-0" />
-                        Escucha los 3 minutos manteniendo una respiración tranquila y profunda.
-                    </li>
-                </ul>
+        <div className="animate-in fade-in duration-500 space-y-8">
+            <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-[#06B6D4] text-[10px] font-bold uppercase tracking-[0.2em]">
+                    <span className="w-8 h-[1px] bg-[#06B6D4]"></span>
+                    Protocolo de Lucidez
+                </div>
+                <h1 className="text-4xl font-serif font-bold text-white tracking-tight py-1">Guardián de Memoria</h1>
+                <p className="text-zinc-400 text-lg font-light max-w-2xl">Resumen de las técnicas sonoras y ejercicios cognitivos para una claridad mental inmediata.</p>
             </div>
+
+            <GammaViewer 
+                src="https://gamma.app/embed/adxtef917mqf7aq" 
+                title="Guardián de Memoria" 
+            />
+        </div>
+    );
+}
+
+function Bonus2Screen() {
+    return (
+        <div className="animate-in fade-in duration-500 space-y-8">
+            <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-[#06B6D4] text-[10px] font-bold uppercase tracking-[0.2em]">
+                    <span className="w-8 h-[1px] bg-[#06B6D4]"></span>
+                    Nutrición Cerebral
+                </div>
+                <h1 className="text-4xl font-serif font-bold text-white tracking-tight py-1">Guía de Supermercado</h1>
+                <p className="text-zinc-400 text-lg font-light max-w-2xl">Los nutrientes críticos para tu regeneración neural y los alimentos que debes priorizar.</p>
+            </div>
+
+            <GammaViewer 
+                src="https://gamma.app/embed/to538r5uyqu6nhv" 
+                title="Guía de Supermercado" 
+            />
+        </div>
+    );
+}
+
+function Bonus3Screen() {
+    return (
+        <div className="animate-in fade-in duration-500 space-y-8">
+            <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-[#06B6D4] text-[10px] font-bold uppercase tracking-[0.2em]">
+                    <span className="w-8 h-[1px] bg-[#06B6D4]"></span>
+                    Vitalidad Matutina
+                </div>
+                <h1 className="text-4xl font-serif font-bold text-white tracking-tight py-1">Botón de Energía</h1>
+                <p className="text-zinc-400 text-lg font-light max-w-2xl">Activa tu potencial biológico al despertar con este protocolo de activación energética.</p>
+            </div>
+
+            <GammaViewer 
+                src="https://gamma.app/embed/nv0jla4wj78h17v" 
+                title="Botón de Energía" 
+            />
         </div>
     );
 }
@@ -950,6 +1085,7 @@ function GammaViewer({ src, title }) {
     const [showControls, setShowControls] = useState(true);
     const containerRef = useRef(null);
     const timeoutRef = useRef(null);
+    const navigate = useNavigate();
 
     const toggleFullscreen = () => {
         if (!document.fullscreenElement) {
@@ -969,7 +1105,6 @@ function GammaViewer({ src, title }) {
         return () => document.removeEventListener('fullscreenchange', handler);
     }, []);
 
-    // Esconder controles después de inactividad, ideal para móvil y presentación
     useEffect(() => {
         const resetTimer = () => {
             setShowControls(true);
@@ -996,444 +1131,77 @@ function GammaViewer({ src, title }) {
         };
     }, []);
 
-    const isCompleted = JSON.parse(localStorage.getItem('completed_modules') || '[]').includes(title.toLowerCase().replace(/\s+/g, '-'));
+    const id = title.toLowerCase().replace(/\s+/g, '-');
+    const isCompleted = JSON.parse(localStorage.getItem('completed_modules') || '[]').includes(id);
 
-    const markAsFinished = () => {
-        const id = title.toLowerCase().replace(/\s+/g, '-');
-        const completed = JSON.parse(localStorage.getItem('completed_modules') || '[]');
-        if (!completed.includes(id)) {
-            localStorage.setItem('completed_modules', JSON.stringify([...completed, id]));
-            window.dispatchEvent(new Event('storage'));
-            window.location.reload(); // Simple way to refresh local state in this component
-        }
+    const handleMarkComplete = () => {
+        markAsComplete(id);
+        navigate('/materiales');
     };
 
     return (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 w-full">
             <div
                 ref={containerRef}
-                className="relative w-full rounded-[2rem] overflow-hidden border border-white/5 bg-[#0A0E1A] shadow-2xl group transition-all duration-300"
+                className={`relative w-full overflow-hidden border border-white/10 bg-[#0A0E1A] shadow-[0_30px_100px_rgba(0,0,0,0.5)] group transition-all duration-700 ${isFullscreen ? 'rounded-0' : 'rounded-[2.5rem]'}`}
                 style={{
-                    height: isFullscreen ? '100vh' : 'calc(100vh - 250px)',
-                    minHeight: isFullscreen ? '100vh' : '500px',
-                    maxHeight: isFullscreen ? '100vh' : '850px'
+                    height: isFullscreen ? '100vh' : 'calc(100vh - 350px)',
+                    minHeight: isFullscreen ? '100vh' : '600px',
                 }}
             >
-                {/* Loading Skeleton/Spinner */}
+                {/* Loading Skeleton */}
                 {isLoading && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0A0E1A] z-10 font-inter">
-                        <div className="w-10 h-10 border-2 border-[#C9A84C]/20 border-t-[#C9A84C] rounded-full animate-spin mb-4"></div>
-                        <p className="text-zinc-500 text-xs animate-pulse tracking-[0.2em] uppercase font-bold">Iniciando Experiencia...</p>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0A192F] z-10 transition-opacity duration-700">
+                        <div className="relative">
+                            <div className="w-16 h-16 border-2 border-[#06B6D4]/10 rounded-full"></div>
+                            <div className="absolute inset-0 w-16 h-16 border-2 border-[#06B6D4] border-t-transparent rounded-full animate-spin"></div>
+                            <Activity className="absolute inset-0 m-auto w-6 h-6 text-[#06B6D4] animate-pulse" />
+                        </div>
+                        <p className="mt-6 text-zinc-500 text-[10px] font-bold uppercase tracking-[0.3em] animate-pulse">Optimizando UX...</p>
                     </div>
                 )}
 
-                {/* Top bar with controls */}
-                <div className={`absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 md:px-6 py-4 bg-gradient-to-b from-black/80 to-transparent transition-opacity duration-500 pointer-events-none ${showControls || !isFullscreen ? 'opacity-100' : 'opacity-0'}`}>
-                    <span className="text-xs md:text-sm text-zinc-300 font-serif italic truncate max-w-[45%] md:max-w-[70%]">
-                        {title}
-                    </span>
-                    <div className="flex items-center gap-3 pointer-events-auto">
-                        <button
-                            onClick={toggleFullscreen}
-                            className="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2.5 rounded-xl transition-all border border-white/10 backdrop-blur-md active:scale-95"
-                        >
-                            {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
-                            <span className="hidden sm:inline">{isFullscreen ? 'Cerrar' : 'Ampliar'}</span>
+                {/* Status Bar */}
+                <div className={`absolute top-0 inset-x-0 z-30 flex items-center justify-between px-8 py-6 bg-gradient-to-b from-black/90 to-transparent transition-all duration-500 ${showControls || !isFullscreen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}`}>
+                    <div className="flex items-center gap-4">
+                        <button onClick={() => navigate('/materiales')} className="p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-colors pointer-events-auto border border-white/5">
+                            <ArrowLeft className="w-5 h-5 text-white" />
                         </button>
+                        <div className="h-8 w-[1px] bg-white/10"></div>
+                        <span className="text-sm font-medium text-white tracking-wide">{title}</span>
                     </div>
+                    
+                    <button
+                        onClick={toggleFullscreen}
+                        className="p-3 bg-white/5 hover:bg-[#06B6D4] hover:text-black rounded-xl transition-all pointer-events-auto border border-white/5 active:scale-90"
+                    >
+                        {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
+                    </button>
                 </div>
 
-                {/* The gamma iframe */}
                 <iframe
                     src={src}
-                    title={title}
+                    className="w-full h-full border-none relative z-10"
                     allow="fullscreen"
+                    title={title}
                     onLoad={() => setIsLoading(false)}
-                    className={`w-full h-full border-0 transition-opacity duration-700 ${isLoading ? 'opacity-0' : 'opacity-100'}`}
-                    style={{ display: 'block' }}
                 />
 
-                {/* Gold accent top line */}
-                <div className={`absolute top-0 inset-x-0 h-[1px] bg-[#C9A84C]/50 z-30 transition-opacity duration-500 ${showControls || !isFullscreen ? 'opacity-100' : 'opacity-0'}`} />
+                {/* Decorative Elements */}
+                <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#06B6D4]/30 to-transparent z-20"></div>
             </div>
 
-            {!isCompleted && (
+            <div className="flex justify-center">
                 <button 
-                    onClick={markAsFinished}
-                    className="w-full py-4 bg-green-500/10 hover:bg-green-500/20 text-green-400 border border-green-500/20 rounded-2xl font-bold text-sm tracking-widest uppercase transition-all active:scale-95 flex items-center justify-center gap-2"
+                    onClick={handleMarkComplete}
+                    className={`flex items-center gap-3 px-10 py-5 rounded-2xl font-black uppercase tracking-[0.2em] transition-all active:scale-95 shadow-2xl ${isCompleted ? 'bg-zinc-800 text-zinc-500 cursor-default' : 'bg-[#06B6D4] hover:bg-white text-black'}`}
                 >
-                    <CheckCircle2 className="w-5 h-5" /> Marcar como Finalizado
+                    {isCompleted ? (
+                        <><CheckCircle2 className="w-6 h-6" /> Módulo Completado</>
+                    ) : (
+                        <><CheckCircle2 className="w-6 h-6" /> Finalizar Lectura</>
+                    )}
                 </button>
-            )}
-        </div>
-    );
-}
-
-function Bonus2Screen() {
-    return (
-        <div className="animate-in fade-in duration-500 flex flex-col h-full">
-            <div className="mb-5 flex-shrink-0">
-                <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1">Guía de Alimentos que Disparan el Tinnitus</h1>
-                <p className="text-[#C9A84C] font-light">Los 3 superalimentos que debes eliminar hoy</p>
-            </div>
-
-            <GammaViewer
-                src="https://gamma.app/embed/7r9kke7mzos1dgz"
-                title="Guía de Salud: Tinnitus, Alimentación y Ondas Gamma"
-            />
-        </div>
-    );
-}
-
-function Bonus3Screen() {
-    return (
-        <div className="animate-in fade-in duration-500 flex flex-col h-full">
-            <div className="mb-5 flex-shrink-0">
-                <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1">Interruptor de Silencio — 60 Segundos</h1>
-                <p className="text-[#C9A84C] font-light">Úsalo cuando el estrés dispara el zumbido</p>
-            </div>
-
-            <GammaViewer
-                src="https://gamma.app/embed/i9vqg0uuwas3rmv"
-                title="Guía de Acupresión de Emergencia para Alivio Inmediato del Tinnitus"
-            />
-        </div>
-    );
-}
-
-function Bonus4Screen() {
-    const [selectedMaterial, setSelectedMaterial] = useState(null);
-
-    const materials = [
-        {
-            id: 'nocturno',
-            title: 'Protocolo Nocturno Da Vinci',
-            subtitle: 'Recupera tus Noches, Recupera tu Paz',
-            src: 'https://gamma.app/embed/mavpu152zuts30r'
-        },
-        {
-            id: 'plasticidad',
-            title: 'Acelerador de Plasticidad Gamma',
-            subtitle: 'Expande tu mente',
-            src: 'https://gamma.app/embed/47p2vhs3ih4i09p'
-        }
-    ];
-
-    if (selectedMaterial) {
-        return (
-            <div className="animate-in fade-in duration-500 flex flex-col h-full space-y-6 pb-10">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1">{selectedMaterial.title}</h1>
-                        <p className="text-[#C9A84C] font-light">{selectedMaterial.subtitle}</p>
-                    </div>
-                    <button 
-                        onClick={() => setSelectedMaterial(null)}
-                        className="bg-white/5 hover:bg-white/10 border border-white/10 text-white px-4 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 font-medium"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        Volver
-                    </button>
-                </div>
-                <GammaViewer
-                    src={selectedMaterial.src}
-                    title={selectedMaterial.title}
-                />
-            </div>
-        );
-    }
-
-    return (
-        <div className="animate-in fade-in duration-500">
-            <div className="mb-8 border-b border-white/10 pb-6">
-                <h1 className="text-3xl md:text-4xl font-bold text-white mb-2 tracking-tight">Bonus Extras</h1>
-                <p className="text-xl text-[#C9A84C] font-light">Material exclusivo para potenciar tus resultados</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {materials.map((material) => (
-                    <div key={material.id} className="bg-[#121214]/80 backdrop-blur-xl border border-white/10 hover:border-[#C9A84C]/50 rounded-3xl p-6 sm:p-8 shadow-[0_15px_40px_rgba(0,0,0,0.3)] transition-all duration-300 group flex flex-col h-full hover:-translate-y-1">
-                        <div className="w-14 h-14 bg-gradient-to-br from-[#C9A84C]/20 to-transparent rounded-2xl flex items-center justify-center mb-6 border border-[#C9A84C]/20 text-[#C9A84C] group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(201,168,76,0.1)]">
-                            <Gift className="w-7 h-7" />
-                        </div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 tracking-wide">{material.title}</h3>
-                        <p className="text-zinc-400 text-base mb-8 flex-grow leading-relaxed">{material.subtitle}</p>
-                        
-                        <button 
-                            onClick={() => setSelectedMaterial(material)}
-                            className="w-full bg-gradient-to-r from-[#C9A84C] to-[#b49339] hover:from-[#e5ca76] hover:to-[#C9A84C] text-black font-semibold py-3.5 px-4 rounded-xl transition-all duration-300 flex items-center justify-center shadow-[0_0_15px_rgba(201,168,76,0.3)] hover:shadow-[0_0_20px_rgba(201,168,76,0.5)] group-hover:bg-[#e5ca76]"
-                        >
-                            <ExternalLink className="w-5 h-5 mr-2" />
-                            Visualizar Material
-                        </button>
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
-}
-
-function ResetNervioScreen() {
-    const [expandedItem, setExpandedItem] = useState(null);
-
-    const toggleItem = (id) => {
-        if (expandedItem === id) {
-            setExpandedItem(null);
-        } else {
-            setExpandedItem(id);
-        }
-    };
-
-    const protocoloItems = [
-        {
-            id: 'shot',
-            title: 'Shot Matinal del Nervio',
-            subtitle: 'Preparación de 30 segundos · reduce inflamación antes de cada sesión',
-            src: 'https://gamma.app/embed/s6isa9j6yns3a63'
-        },
-        {
-            id: 'drenaje',
-            title: 'Protocolo de Drenaje Nocturno',
-            subtitle: 'Rutina de 3 minutos · potencia el drenaje linfático cerebral durante el sueño',
-            src: 'https://gamma.app/embed/06bojv8l68i0376'
-        },
-        {
-            id: 'amplificadores',
-            title: 'Guía de Amplificadores Naturales',
-            subtitle: '5 alimentos que amplifican la señal gamma · 5 que la bloquean sin que lo sepas',
-            src: 'https://gamma.app/embed/xsp8q32io5ipmtf'
-        }
-    ];
-
-    const bonosItems = [
-        {
-            id: 'durmiente',
-            tag: 'Bono 1',
-            title: 'El Durmiente Profundo',
-            subtitle: 'Audio de 8 minutos · lleva tu sistema nervioso del alerta del tinnitus al sueño delta profundo',
-            src: 'https://gamma.app/embed/xtryl475on64b0s'
-        },
-        {
-            id: 'reconectados',
-            tag: 'Bono 2',
-            title: 'Reconectados',
-            subtitle: 'Guía de 4 semanas · reconstruye la comunicación y la intimidad que el zumbido fue erosionando',
-            src: 'https://gamma.app/embed/863iofapbcvm88p'
-        }
-    ];
-
-    const [completedItems, setCompletedItems] = useState([]);
-
-    useEffect(() => {
-        const completed = JSON.parse(localStorage.getItem('completed_modules') || '[]');
-        setCompletedItems(completed);
-    }, []);
-
-    const markAsComplete = (id) => {
-        const completed = JSON.parse(localStorage.getItem('completed_modules') || '[]');
-        if (!completed.includes(id)) {
-            const updated = [...completed, id];
-            localStorage.setItem('completed_modules', JSON.stringify(updated));
-            setCompletedItems(updated);
-            window.dispatchEvent(new Event('storage'));
-        }
-    };
-
-    const renderCard = (item, isBono) => {
-        const isExpanded = expandedItem === item.id;
-        const isCompleted = completedItems.includes(item.id);
-        
-        return (
-            <div key={item.id} className={`bg-[#121214]/60 backdrop-blur-2xl border border-white/5 ${isExpanded ? 'border-[#C9A84C]/50 shadow-[0_20px_40px_rgba(201,168,76,0.1)]' : 'hover:border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.3)]'} rounded-[2rem] p-6 sm:p-8 transition-all duration-300 group flex flex-col h-full overflow-hidden relative`}>
-                
-                {isCompleted && (
-                    <div className="absolute top-6 right-6 text-green-500 animate-in zoom-in duration-500">
-                        <CheckCircle2 className="w-6 h-6" />
-                    </div>
-                )}
-
-                {isBono && (
-                    <div className="bg-[#C9A84C]/10 text-[#C9A84C] text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5 inline-block w-max border border-[#C9A84C]/20">
-                        {item.tag}
-                    </div>
-                )}
-                
-                <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-3 tracking-wide">{item.title}</h3>
-                <p className="text-zinc-500 text-base mb-8 flex-grow leading-relaxed font-light">{item.subtitle}</p>
-                
-                <div className="flex flex-col sm:flex-row gap-3">
-                    <button 
-                        onClick={() => toggleItem(item.id)}
-                        className={`flex-1 ${isExpanded ? 'bg-white/10 text-white' : 'bg-gradient-to-r from-[#C9A84C] to-[#b49339] text-black'} font-bold py-4 px-4 rounded-2xl transition-all duration-300 flex items-center justify-center shadow-lg active:scale-95`}
-                    >
-                        {isExpanded ? (
-                            <><Minimize className="w-5 h-5 mr-2" /> Ocultar</>
-                        ) : (
-                            <><Maximize className="w-5 h-5 mr-2" /> Ver Contenido</>
-                        )}
-                    </button>
-                    
-                    {!isCompleted && isExpanded && (
-                        <button 
-                            onClick={() => markAsComplete(item.id)}
-                            className="bg-green-500/10 hover:bg-green-500/20 text-green-400 font-bold py-4 px-6 rounded-2xl transition-all border border-green-500/20 active:scale-95"
-                        >
-                            Finalizado
-                        </button>
-                    )}
-                </div>
-
-                {isExpanded && (
-                    <div className="mt-8 pt-8 border-t border-white/5 animate-in fade-in slide-in-from-top-4 duration-500">
-                        <GammaViewer src={item.src} title={item.title} />
-                    </div>
-                )}
-            </div>
-        );
-    };
-
-    return (
-        <div className="animate-in fade-in duration-500">
-            <div className="mb-10 border-b border-white/10 pb-6">
-                <h1 className="text-3xl md:text-4xl font-bold text-white mb-2 tracking-tight">Reset del Nervio Auditivo</h1>
-                <p className="text-xl text-[#C9A84C] font-light">Tu protocolo completo de desinflamación auditiva</p>
-            </div>
-
-            <div className="mb-12">
-                <div className="flex items-center mb-6">
-                    <Activity className="w-6 h-6 text-[#C9A84C] mr-3" />
-                    <h2 className="text-2xl font-semibold text-white">Protocolo</h2>
-                </div>
-                <div className="grid grid-cols-1 gap-6">
-                    {protocoloItems.map(item => renderCard(item, false))}
-                </div>
-            </div>
-
-            <div>
-                <div className="flex items-center mb-6">
-                    <Gift className="w-6 h-6 text-zinc-400 mr-3" />
-                    <h2 className="text-2xl font-semibold text-white">Bonos</h2>
-                </div>
-                <div className="grid grid-cols-1 gap-6">
-                    {bonosItems.map(item => renderCard(item, true))}
-                </div>
-            </div>
-        </div>
-    );
-}
-
-function ReconstruccionCognitivaScreen() {
-    const [expandedItem, setExpandedItem] = useState(null);
-    const [completedItems, setCompletedItems] = useState([]);
-
-    useEffect(() => {
-        const completed = JSON.parse(localStorage.getItem('completed_modules') || '[]');
-        setCompletedItems(completed);
-    }, []);
-
-    const markAsComplete = (id) => {
-        const completed = JSON.parse(localStorage.getItem('completed_modules') || '[]');
-        if (!completed.includes(id)) {
-            const updated = [...completed, id];
-            localStorage.setItem('completed_modules', JSON.stringify(updated));
-            setCompletedItems(updated);
-            window.dispatchEvent(new Event('storage'));
-        }
-    };
-
-    const toggleItem = (id) => {
-        if (expandedItem === id) {
-            setExpandedItem(null);
-        } else {
-            setExpandedItem(id);
-        }
-    };
-
-    const items = [
-        {
-            id: 'item1',
-            title: 'Reconstrucción Cognitiva',
-            subtitle: 'Material interactivo sobre Reconstrucción Cognitiva y salud',
-            src: 'https://gamma.app/embed/igcrhz2zyxr65ni'
-        },
-        {
-            id: 'item2',
-            title: 'Batido de Reinicio Neuronal: ¡Despierta tu Cerebro!',
-            subtitle: 'Receta paso a paso para nutrir tu sistema nervioso y potenciar la claridad mental',
-            src: 'https://gamma.app/embed/8jmvi6u0pw4chxa'
-        },
-        {
-            id: 'item3',
-            title: 'Recuperación del Nervio Vago: Una Guía para Reducir el Tinnitus y el Malestar',
-            subtitle: 'Ejercicios y técnicas para estimular el nervio vago y promover la relajación profunda',
-            src: 'https://gamma.app/embed/splmjux6a4vyblp'
-        },
-        {
-            id: 'item4',
-            title: 'El Secreto de la Salud Intestinal y la Claridad Mental',
-            subtitle: 'Descubre la conexión entre tu intestino y tu cerebro, y cómo optimizarla',
-            src: 'https://gamma.app/embed/0yyesbuhkqs2ewf'
-        }
-    ];
-
-    const renderCard = (item) => {
-        const isExpanded = expandedItem === item.id;
-        const isCompleted = completedItems.includes(item.id);
-        
-        return (
-            <div key={item.id} className={`bg-[#121214]/60 backdrop-blur-2xl border border-white/5 ${isExpanded ? 'border-[#C9A84C]/50 shadow-[0_20px_40px_rgba(201,168,76,0.1)]' : 'hover:border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.3)]'} rounded-[2rem] p-6 sm:p-8 transition-all duration-300 group flex flex-col h-full overflow-hidden relative`}>
-                
-                {isCompleted && (
-                    <div className="absolute top-6 right-6 text-green-500 animate-in zoom-in duration-500">
-                        <CheckCircle2 className="w-6 h-6" />
-                    </div>
-                )}
-                
-                <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mb-3 tracking-wide">{item.title}</h3>
-                <p className="text-zinc-500 text-base mb-8 flex-grow leading-relaxed font-light">{item.subtitle}</p>
-                
-                <div className="flex flex-col sm:flex-row gap-3">
-                    <button 
-                        onClick={() => toggleItem(item.id)}
-                        className={`flex-1 ${isExpanded ? 'bg-white/10 text-white' : 'bg-gradient-to-r from-[#C9A84C] to-[#b49339] text-black'} font-bold py-4 px-4 rounded-2xl transition-all duration-300 flex items-center justify-center shadow-lg active:scale-95`}
-                    >
-                        {isExpanded ? (
-                            <><Minimize className="w-5 h-5 mr-2" /> Ocultar</>
-                        ) : (
-                            <><Maximize className="w-5 h-5 mr-2" /> Ver Contenido</>
-                        )}
-                    </button>
-                    
-                    {!isCompleted && isExpanded && (
-                        <button 
-                            onClick={() => markAsComplete(item.id)}
-                            className="bg-green-500/10 hover:bg-green-500/20 text-green-400 font-bold py-4 px-6 rounded-2xl transition-all border border-green-500/20 active:scale-95"
-                        >
-                            Finalizado
-                        </button>
-                    )}
-                </div>
-
-                {isExpanded && (
-                    <div className="mt-8 pt-8 border-t border-white/5 animate-in fade-in slide-in-from-top-4 duration-500">
-                        <GammaViewer src={item.src} title={item.title} />
-                    </div>
-                )}
-            </div>
-        );
-    };
-
-    return (
-        <div className="animate-in fade-in duration-500">
-            <div className="mb-10 border-b border-white/10 pb-6">
-                <h1 className="text-3xl md:text-4xl font-bold text-white mb-2 tracking-tight">Reconstrucción Cognitiva</h1>
-                <p className="text-xl text-[#C9A84C] font-light">Material integral para potenciar tu salud mental y física</p>
-            </div>
-
-            <div className="mb-12">
-                <div className="grid grid-cols-1 gap-6">
-                    {items.map(item => renderCard(item))}
-                </div>
             </div>
         </div>
     );
@@ -1446,10 +1214,10 @@ function ProfileScreen() {
         <div className="animate-in fade-in duration-700 max-w-lg mx-auto mt-10">
             <div className="bg-[#121214]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-10 text-center shadow-[0_20px_50px_rgba(0,0,0,0.4)] relative overflow-hidden">
                 {/* Decorative glow */}
-                <div className="absolute top-[-20%] right-[-20%] w-[50%] h-[50%] bg-[#C9A84C] opacity-[0.05] rounded-full blur-3xl pointer-events-none"></div>
+                <div className="absolute top-[-20%] right-[-20%] w-[50%] h-[50%] bg-[#06B6D4] opacity-[0.05] rounded-full blur-3xl pointer-events-none"></div>
 
                 <div className="w-24 h-24 bg-gradient-to-br from-[#27272a] to-[#121214] rounded-full flex items-center justify-center mx-auto mb-6 border border-white/10 shadow-[0_0_20px_rgba(201,168,76,0.15)] relative z-10">
-                    <User className="w-10 h-10 text-[#C9A84C]" />
+                    <User className="w-10 h-10 text-[#06B6D4]" />
                 </div>
 
                 <h2 className="text-2xl font-semibold text-white mb-1">Tu Perfil</h2>
@@ -1469,7 +1237,7 @@ function ProfileScreen() {
                     <AlertCircle className="w-5 h-5 mr-3 text-zinc-600 flex-shrink-0" />
                     <p className="text-left font-inter">
                         ¿Tienes alguna pregunta o necesitas asistencia táctica? Escríbenos a{' '}
-                        <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#C9A84C] hover:underline">
+                        <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#06B6D4] hover:underline">
                             {SUPPORT_EMAIL}
                         </a>
                     </p>
@@ -1498,7 +1266,6 @@ const ProtectedRoute = ({ children }) => {
 
 function App() {
     const [showSplash, setShowSplash] = useState(() => {
-        // Check if session already active to avoid splash on every refresh in same session
         return !sessionStorage.getItem('splash_shown');
     });
 
@@ -1515,7 +1282,6 @@ function App() {
             
             <BrowserRouter>
                 <Routes>
-                    {/* Public Login Route */}
                     <Route
                         path="/login"
                         element={
@@ -1525,20 +1291,18 @@ function App() {
                         }
                     />
 
-                    {/* Protected Routes inside Dashboard */}
                     <Route path="/" element={<ProtectedRoute><HomeScreen /></ProtectedRoute>} />
                     <Route path="/dashboard" element={<ProtectedRoute><HomeScreen /></ProtectedRoute>} />
-                    <Route path="/protocolo-principal" element={<ProtectedRoute><ProtocoloPrincipal /></ProtectedRoute>} />
-                    <Route path="/botin-digital" element={<ProtectedRoute><Bonus4Screen /></ProtectedRoute>} />
-                    <Route path="/reconstruccion-cognitiva" element={<ProtectedRoute><ReconstruccionCognitivaScreen /></ProtectedRoute>} />
-                    <Route path="/reset-nervio" element={<ProtectedRoute><ResetNervioScreen /></ProtectedRoute>} />
+                    <Route path="/materiales" element={<ProtectedRoute><MaterialesScreen /></ProtectedRoute>} />
+
+                    <Route path="/protocolo-principal" element={<ProtectedRoute><CustomAudioPlayer title="La Onda de Claridad" src="/onda_claridad.mp3" customDuration="12:00" /></ProtectedRoute>} />
+                    
                     <Route path="/bonus-1" element={<ProtectedRoute><Bonus1Screen /></ProtectedRoute>} />
                     <Route path="/bonus-2" element={<ProtectedRoute><Bonus2Screen /></ProtectedRoute>} />
                     <Route path="/bonus-3" element={<ProtectedRoute><Bonus3Screen /></ProtectedRoute>} />
-                    <Route path="/bonus-4" element={<ProtectedRoute><Bonus4Screen /></ProtectedRoute>} />
+                    
                     <Route path="/cuenta" element={<ProtectedRoute><ProfileScreen /></ProtectedRoute>} />
 
-                    {/* Fallback */}
                     <Route path="*" element={<Navigate to="/dashboard" replace />} />
                 </Routes>
             </BrowserRouter>

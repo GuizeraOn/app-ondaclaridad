@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg-color: #0A0E1A;
-  --accent-color: #C9A84C;
+  --bg-color: #0A192F;
+  --accent-color: #06B6D4;
   --text-primary: #FFFFFF;
-  --text-secondary: #9CA3AF;
+  --text-secondary: #94A3B8;
 }
 
 body {
   background-color: var(--bg-color);
   color: var(--text-primary);
   font-family: 'Inter', sans-serif;
+  font-size: 18px; /* Increased for senior accessibility */
+  line-height: 1.6;
   margin: 0;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -18,15 +20,16 @@ body {
 }
 
 @theme {
-  --color-brand-dark: #0A0E1A;
-  --color-brand-zinc: #121214;
-  --color-brand-gold: #C9A84C;
-  --color-brand-gold-hover: #b49339;
+  --color-brand-dark: #0A192F;
+  --color-brand-zinc: #122438;
+  --color-brand-cyan: #06B6D4;
+  --color-brand-cyan-hover: #0891B2;
 }
 
 /* Typography */
 h1, h2, h3, .font-serif {
   font-family: 'Playfair Display', serif !important;
+  letter-spacing: -0.02em;
 }
 
 .font-inter {
