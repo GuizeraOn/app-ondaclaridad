@@ -553,15 +553,35 @@ function MaterialesScreen() {
                         title="Botón de Energía" 
                         desc="Activa tu vitalidad matutina" 
                     />
-                    <LockedModule 
-                        title="Protocolo Nutricional" 
-                        desc="Suplementación avanzada para elevar la memoria y agilidad mental" 
-                        checkoutUrl="#"
+                    <ModuleCard 
+                        to="/acelerador-binaural" 
+                        icon={AudioLines} 
+                        title="Acelerador Neuro Binaural" 
+                        desc="Escudo de ruido rosa para dormir" 
                     />
-                    <LockedModule 
-                        title="Sueño Profundo 2.0" 
-                        desc="Frecuencias Delta para regeneración nocturna" 
-                        checkoutUrl="#"
+                    <ModuleCard 
+                        to="/sonido-fantasma" 
+                        icon={LifeBuoy} 
+                        title="Soporte: Sonido Fantasma" 
+                        desc="Botón de pánico para crisis" 
+                    />
+                    <ModuleCard 
+                        to="/5-superalimentos" 
+                        icon={Salad} 
+                        title="5 Superalimentos" 
+                        desc="Ingredientes contra la inflamación" 
+                    />
+                    <ModuleCard 
+                        to="/cerebro-blindado" 
+                        icon={Brain} 
+                        title="Cerebro Blindado" 
+                        desc="Plan de protección neuronal" 
+                    />
+                    <ModuleCard 
+                        to="/regalo-secreto" 
+                        icon={Gift} 
+                        title="Regalo Secreto" 
+                        desc="Bono especial exclusivo" 
                     />
                 </div>
             </section>
@@ -577,11 +597,8 @@ function DashboardLayout({ children }) {
 
     const navItems = [
         { path: '/dashboard', icon: LayoutDashboard, label: 'Inicio' },
-
         { path: '/protocolo-principal', icon: Activity, label: 'La Onda de Claridad' },
-        { path: '/bonus-1', icon: Brain, label: 'Guardián Memoria' },
-        { path: '/bonus-2', icon: Salad, label: 'Guía Super' },
-        { path: '/bonus-3', icon: Flame, label: 'Botón Energía' },
+        { path: '/materiales', icon: Search, label: 'Materiales' },
         { path: '/cuenta', icon: User, label: 'Mi Cuenta' },
     ];
 
@@ -1078,6 +1095,67 @@ function Bonus3Screen() {
     );
 }
 
+function BonusSuperalimentosScreen() {
+    return (
+        <div className="animate-in fade-in duration-500 space-y-8">
+            <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-[#06B6D4] text-[10px] font-bold uppercase tracking-[0.2em]">
+                    <span className="w-8 h-[1px] bg-[#06B6D4]"></span>
+                    Nutrición Avanzada
+                </div>
+                <h1 className="text-4xl font-serif font-bold text-white tracking-tight py-1">5 Superalimentos</h1>
+                <p className="text-zinc-400 text-lg font-light max-w-2xl">Descubre qué ingredientes simples de tu cocina apagan la inflamación celular directamente desde tu estómago.</p>
+            </div>
+
+            <GammaViewer 
+                src="https://gamma.app/embed/to538r5uyqu6nhv" 
+                title="5 Superalimentos" 
+            />
+        </div>
+    );
+}
+
+function BonusCerebroBlindadoScreen() {
+    return (
+        <div className="animate-in fade-in duration-500 space-y-8">
+            <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-[#06B6D4] text-[10px] font-bold uppercase tracking-[0.2em]">
+                    <span className="w-8 h-[1px] bg-[#06B6D4]"></span>
+                    Protección Neuronal
+                </div>
+                <h1 className="text-4xl font-serif font-bold text-white tracking-tight py-1">El Plan del Cerebro Blindado</h1>
+                <p className="text-zinc-400 text-lg font-light max-w-2xl">Pasos pasivos para blindar tu red neuronal y prevenir el desarrollo de enfermedades degenerativas.</p>
+            </div>
+
+            <GammaViewer 
+                src="https://gamma.app/embed/adxtef917mqf7aq" 
+                title="El Plan del Cerebro Blindado" 
+            />
+        </div>
+    );
+}
+
+function BonusRegaloSecretoScreen() {
+    return (
+        <div className="animate-in fade-in duration-500 space-y-8">
+            <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-[#06B6D4] text-[10px] font-bold uppercase tracking-[0.2em]">
+                    <span className="w-8 h-[1px] bg-[#06B6D4]"></span>
+                    Bono Exclusivo
+                </div>
+                <h1 className="text-4xl font-serif font-bold text-white tracking-tight py-1">Regalo Secreto</h1>
+                <p className="text-zinc-400 text-lg font-light max-w-2xl">Un material especial diseñado para elevar tu energía diaria a niveles sorprendentes.</p>
+            </div>
+
+            <GammaViewer 
+                src="https://gamma.app/embed/nv0jla4wj78h17v" 
+                title="Regalo Secreto" 
+            />
+        </div>
+    );
+}
+
+
 // --- REUSABLE GAMMA EMBED VIEWER ---
 function GammaViewer({ src, title }) {
     const [isFullscreen, setIsFullscreen] = useState(false);
@@ -1301,6 +1379,12 @@ function App() {
                     <Route path="/bonus-2" element={<ProtectedRoute><Bonus2Screen /></ProtectedRoute>} />
                     <Route path="/bonus-3" element={<ProtectedRoute><Bonus3Screen /></ProtectedRoute>} />
                     
+                    <Route path="/acelerador-binaural" element={<ProtectedRoute><CustomAudioPlayer title="Acelerador Neuro Binaural" src="/onda_claridad.mp3" customDuration="60:00" /></ProtectedRoute>} />
+                    <Route path="/sonido-fantasma" element={<ProtectedRoute><CustomAudioPlayer title="Soporte: Sonido Fantasma" src="/onda_claridad.mp3" customDuration="05:00" /></ProtectedRoute>} />
+                    <Route path="/5-superalimentos" element={<ProtectedRoute><BonusSuperalimentosScreen /></ProtectedRoute>} />
+                    <Route path="/cerebro-blindado" element={<ProtectedRoute><BonusCerebroBlindadoScreen /></ProtectedRoute>} />
+                    <Route path="/regalo-secreto" element={<ProtectedRoute><BonusRegaloSecretoScreen /></ProtectedRoute>} />
+
                     <Route path="/cuenta" element={<ProtectedRoute><ProfileScreen /></ProtectedRoute>} />
 
                     <Route path="*" element={<Navigate to="/dashboard" replace />} />

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Bienvenida - Onda de la Claridad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #06B6D4;
+            --primary-dark: #0891B2;
+            --bg: #0A0E1A;
+            --card-bg: #121826;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --accent: #06B6D4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: white;
+            color: #1E293B;
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* A4 Constraints */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        .container {
+            padding: 25px 45px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+            position: relative;
+        }
+
+        /* Decorative Elements */
+        .decor-glow {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background-color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 16px rgba(6, 182, 212, 0.2);
+        }
+
+        .logo-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+        }
+
+        .brand-name {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            letter-spacing: -0.02em;
+            color: #0F172A;
+            text-transform: uppercase;
+        }
+
+        .brand-name span {
+            color: var(--primary);
+        }
+
+        .welcome-badge {
+            display: inline-block;
+            background-color: #E0F2FE;
+            color: var(--primary-dark);
+            padding: 5px 14px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 38px;
+            color: #0F172A;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: #64748B;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Step Section */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .step-card {
+            background: white;
+            padding: 22px;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E2E8F0;
+            position: relative;
+        }
+
+        .step-num {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 36px;
+            font-weight: 900;
+            color: #F1F5F9;
+            font-family: 'Outfit', sans-serif;
+            z-index: 0;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #F8FAFC;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            border: 1px solid #F1F5F9;
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            color: #0F172A;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-card p {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Call to Action Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            border-radius: 24px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            color: white;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin-top: auto;
+        }
+
+        .cta-content {
+            flex: 1;
+        }
+
+        .cta-content h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .cta-content p {
+            color: #94A3B8;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #0A0E1A;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 8px 16px rgba(6, 182, 212, 0.3);
+        }
+
+        .qr-area {
+            background-color: white;
+            padding: 10px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qr-area img {
+            width: 110px;
+            height: 110px;
+        }
+
+        .qr-label {
+            font-size: 10px;
+            color: #0F172A;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            color: #94A3B8;
+            font-size: 11px;
+            border-top: 1px solid #E2E8F0;
+            margin-top: 20px;
+        }
+
+        /* PDF Icons placeholders */
+        .icon-svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decor-glow"></div>
+
+        <div class="header">
+            <div class="welcome-badge">¡Bienvenido a bordo!</div>
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12,2L1,21H23L12,2M12,6L19.53,19H4.47L12,6M11,10V14H13V10H11M11,16V18H13V16H11Z" /></svg>
+                </div>
+                <div class="brand-name">Onda de la <span>Claridad</span></div>
+            </div>
+            <h1>Tu Transformación Cognitiva Comienza Aquí</h1>
+            <p class="hero-desc">Sigue estos sencillos pasos para activar tu potencial biológico y alcanzar la máxima agudeza mental que siempre has deseado.</p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="steps">
+            <!-- Step 1 -->
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <div class="step-icon">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" /></svg>
+                </div>
+                <h3>Accede a tu Cuenta</h3>
+                <p>Haz clic en el botón de abajo o escanea el código QR para entrar a la zona de miembros segura con tu correo electrónico de compra.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <div class="step-icon">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M16,1L18,3L12,9L6,3L8,1L12,5L16,1M12,11L18,17L16,19L12,15L8,19L6,17L12,11M12,21L18,27L16,29L12,25L8,29L6,27L12,21Z" /></svg>
+                </div>
+                <h3>Instala la App</h3>
+                <p>Dentro de la plataforma, verás un mensaje para añadir la App a tu pantalla de inicio. Instálala para acceso instantáneo con un toque.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <div class="step-icon">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M8,5.14V19.14L19,12.14L8,5.14Z" /></svg>
+                </div>
+                <h3>Sesión Principal</h3>
+                <p>Tu herramienta #1 es el audio "Onda de la Claridad". Escúchala diariamente durante 12 minutos para reprogramar tu enfoque neural.</p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step-card">
+                <div class="step-num">04</div>
+                <div class="step-icon">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14,10H19.5L14,4.5V10M5,2H15L21,8V20A2,2 0 0,1 19,22H5C3.89,22 3,21.1 3,20V4C3,2.89 3.89,2 5,2M7,14V16H17V14H7M7,10V12H12V10H7M7,18V20H17V18H7Z" /></svg>
+                </div>
+                <h3>Materiales de Apoyo</h3>
+                <p>Explora tu biblioteca digital. Allí encontrarás tus Guías de Nutrición, Bonos de Vitalidad y resúmenes técnicos en alta resolución.</p>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="cta-content">
+                <h2>¿Listo por la Claridad?</h2>
+                <p>Haz clic en el botón oficial para entrar a tu panel de control personalizado ahora mismo.</p>
+                <a href="https://app-ondaclaridad.vercel.app" class="main-btn">ENTRAR AL APP AHORA</a>
+            </div>
+            <div class="qr-area">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://app-ondaclaridad.vercel.app" alt="QR Code">
+                <div class="qr-label">Escanea aquí</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Soporte Oficial: <strong>soporte@ondaclaridad.com</strong> | © 2026 Onda de la Claridad. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</body>
+</html>
